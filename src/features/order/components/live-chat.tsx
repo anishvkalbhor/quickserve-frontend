@@ -77,9 +77,17 @@ export function LiveChat({
             </Bubble>
           ))}
 
+          {/* The browser's quick guess while the customer speaks. The order uses the
+              server's transcript (the "You" bubble), which can differ. */}
           {partialTranscript && (
-            <div className="flex w-full justify-end">
-              <div className="flex max-w-[85%] shrink-0 items-center gap-2 rounded-2xl rounded-br-sm border border-tint-line bg-tint-strong px-3.5 py-2 text-brand shadow-sm">
+            <div className="flex w-full flex-col items-end gap-0.5">
+              <span className="pr-1 text-[10px] font-medium tracking-wide text-muted uppercase">
+                Live preview
+              </span>
+              <div
+                title="Quick preview from your browser. Your order uses the final transcript."
+                className="flex max-w-[85%] shrink-0 items-center gap-2 rounded-2xl rounded-br-sm border border-tint-line bg-tint-strong px-3.5 py-2 text-brand shadow-sm"
+              >
                 <div className="h-1.5 w-1.5 animate-bounce rounded-full bg-brand" aria-hidden />
                 <p className="text-[13px] italic">{partialTranscript}...</p>
               </div>
