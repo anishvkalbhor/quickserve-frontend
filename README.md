@@ -138,6 +138,14 @@ honoured (scroll reveals are CSS-only and degrade to visible content; the hero d
 3. Browsers only allow the microphone on HTTPS (or localhost), and block `ws://` from an HTTPS page,
    so both ends must be TLS in production.
 
+Reference setup (free): Vercel → import this repo, set
+`NEXT_PUBLIC_API_BASE_URL=https://<hf-user>-quickserve-api.hf.space` for Production and Preview,
+deploy. `NEXT_PUBLIC_*` values are baked in at build time, so redeploy after changing them.
+The backend side (Hugging Face Space, Atlas, Groq) is in the backend repo's `docs/deployment.md`.
+
+CI (`.github/workflows/ci.yml`) runs typecheck, lint, tests and a production build on every
+push/PR; Vercel deploys on its own through its Git integration.
+
 ## Browser support and known limitations
 
 - **Works everywhere with a microphone:** the voice stream itself (audio is transcribed server-side).
